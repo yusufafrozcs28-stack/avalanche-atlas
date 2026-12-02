@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Avalanche Atlas — a Himalayan terrain decision-support academic project.">
+  <title>Avalanche Atlas | Himalayan Terrain Intelligence</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Avalanche Atlas home"><span class="brand-mark">△</span><span>Avalanche <b>Atlas</b></span></a>
+  <nav><a href="#overview">Overview</a><a href="#workspace">Terrain workspace</a><a href="#method">Method</a></nav>
+  <a class="nav-cta" href="#workspace">Explore terrain <span>↗</span></a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cceafa"/><stop offset="1" stop-color="#f4fbff"/></linearGradient></defs>
+        <rect width="1600" height="800" fill="url(#sky)"/>
+        <circle cx="1270" cy="155" r="62" fill="#fff" opacity=".72"/>
+        <path d="M0 530 220 280 370 440 650 90 900 430 1110 210 1370 470 1600 250V800H0Z" fill="#a8d0e4"/>
+        <path d="M535 235 650 90 770 260 700 225 665 248 620 215Z M1015 310 1110 210 1230 365 1155 320 1120 340 1075 305Z M150 360 220 280 300 390 245 360 215 375Z" fill="#fff"/>
+        <path d="M0 620 300 430 510 580 850 330 1090 590 1360 400 1600 590V800H0Z" fill="#8bb9d1"/>
+        <path d="M0 710 270 560 520 690 800 500 1070 700 1360 550 1600 710V800H0Z" fill="#6e9fb9" opacity=".55"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="eyebrow"><i></i> Himalayan terrain intelligence</div>
+      <h1>Read the terrain.<br><span>Understand the risk.</span></h1>
+      <p>A terrain-focused decision-support project exploring how elevation and slope information can help examine potential avalanche susceptibility across Himalayan landscapes.</p>
+      <div class="hero-actions"><a class="button primary" href="#workspace">Explore terrain <span>↗</span></a><a class="button ghost" href="#overview">Discover the project</a></div>
+      <div class="hero-note">ACADEMIC PROJECT · TERRAIN ANALYSIS · NOT AN OPERATIONAL WARNING SYSTEM</div>
+    </div>
+    <div class="hero-tag">HIMALAYAN REGION <span>·</span> TERRAIN STUDY</div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="section-heading"><div><div class="eyebrow">Project overview</div><h2>Terrain data, made easier to explore.</h2></div><p>A clean map workspace for inspecting elevation and terrain-derived slope. The analysis is presented transparently, with its data source and limitations visible.</p></div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">⌁</div><h3>Terrain-first analysis</h3><p>Explore elevation and derive slope from the digital elevation model (DEM).</p></article>
+      <article class="feature"><div class="feature-icon">◉</div><h3>Map-based exploration</h3><p>View the study area on a map and switch between terrain layers.</p></article>
+      <article class="feature"><div class="feature-icon">◇</div><h3>Decision support</h3><p>Present exploratory terrain indicators without misrepresenting them as validated forecasts.</p></article>
+    </div>
+  </section>
+
+  <section class="workspace-section" id="workspace">
+    <div class="section-heading"><div><div class="eyebrow">Terrain workspace</div><h2>Explore your study area.</h2></div><p>The included DEM loads automatically when this site is run with VS Code Live Server. You can also select another GeoTIFF file.</p></div>
+    <div class="workspace">
+      <aside class="controls">
+        <div class="control-head"><span class="live-dot"></span><span>MAP CONTROLS</span></div>
+        <label for="layerSelect">Terrain layer</label>
+        <select id="layerSelect"><option value="elevation">Elevation</option><option value="slope">Slope (degrees)</option></select>
+        <label for="opacity">Layer opacity <span id="opacityValue">85%</span></label>
+        <input id="opacity" type="range" min="25" max="100" value="85">
+        <label class="upload-button" for="fileInput">Upload another GeoTIFF <span>＋</span></label>
+        <input id="fileInput" type="file" accept=".tif,.tiff,image/tiff">
+        <p class="control-help">GeoTIFF only. Large files may take a moment to load.</p>
+        <div class="legend" id="legend">
+          <div class="legend-title">Elevation <span id="legendUnit">(m)</span></div>
+          <div class="gradient elevation-gradient"></div>
+          <div class="legend-range"><span id="legendMin">—</span><span id="legendMax">—</span></div>
+        </div>
+        <div class="stats">
+          <div><span>Raster</span><b id="rasterSize">Loading…</b></div>
+          <div><span>Coordinate system</span><b id="crsLabel">GeoTIFF</b></div>
+        </div>
+        <p class="status" id="status" role="status">Loading included terrain data…</p>
+      </aside>
+      <div class="map-wrap">
+        <div id="map" aria-label="Interactive terrain map"></div>
+        <div class="map-badge"><span class="live-dot"></span> DEM LAYER <small>· illustrative terrain visualization</small></div>
+        <div class="map-attribution">Map tiles © OpenStreetMap contributors</div>
+      </div>
+    </div>
+    <p class="disclaimer"><b>Important:</b> The elevation and calculated slope layers are terrain indicators only. They are not avalanche-risk probabilities, a validated AI model, or safety guidance.</p>
+  </section>
+
+  <section class="section method-section" id="method">
+    <div class="section-heading"><div><div class="eyebrow">Workflow</div><h2>From terrain data to a map.</h2></div><p>Build and verify the analysis in stages. Add an avalanche susceptibility model only after suitable labels, training data and validation are available.</p></div>
+    <div class="steps">
+      <article><span>01 / DATA</span><h3>Load terrain</h3><p>Use a DEM for the selected Himalayan study area.</p></article>
+      <article><span>02 / ANALYSIS</span><h3>Derive features</h3><p>Calculate slope and inspect terrain patterns and assumptions.</p></article>
+      <article><span>03 / VALIDATION</span><h3>Assess carefully</h3><p>Document the method and validate any susceptibility model before interpreting results.</p></article>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="#top"><span class="brand-mark">△</span><span>Avalanche <b>Atlas</b></span></a><span>Academic website · Himalayan terrain research</span></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
