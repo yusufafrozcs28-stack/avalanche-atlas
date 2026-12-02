@@ -31,6 +31,12 @@ function percentile(values, p) {
 }
 function colorFor(value, min, max, mode) {
   const t = Math.max(0, Math.min(1, (value-min)/(max-min || 1)));
+  if (mode === "susceptibility") {
+    if (value < 15) return [151, 205, 218];
+    if (value < 25) return [119, 190, 168];
+    if (value <= 45) return [241, 190, 105];
+    return [203, 104, 92];
+  }
   if (mode === "slope") {
     const stops = [[237,247,233],[165,214,165],[244,211,108],[216,111,84]];
     const x=t*(stops.length-1), i=Math.min(stops.length-2,Math.floor(x)), f=x-i;
@@ -81,7 +87,7 @@ function drawRaster() {
   const vals = [];
   const elevation = data;
   let values = elevation;
-  if (mode === "slope") {
+  if (mode === "slope" || mode === "susceptibility") {
     values = new Float32Array(elevation.length);
     const lat = (bbox[1]+bbox[3])/2;
     const dx = Math.abs((bbox[2]-bbox[0])*111320*Math.cos(lat*Math.PI/180))/width;
@@ -99,8 +105,8 @@ function drawRaster() {
     const v=Number(values[i]);
     if (Number.isFinite(v) && v !== nodata && v > -1000 && v < 10000) vals.push(v);
   }
-  const min = mode==="slope" ? 0 : percentile(vals,.02);
-  const max = mode==="slope" ? 50 : percentile(vals,.98);
+  const min = (mode==="slope" || mode==="susceptibility") ? 0 : percentile(vals,.02);
+  const max = (mode==="slope" || mode==="susceptibility") ? 50 : percentile(vals,.98);
   const canvas=document.createElement("canvas");
   canvas.width=width; canvas.height=height;
   const ctx=canvas.getContext("2d");
@@ -115,11 +121,11 @@ function drawRaster() {
   const url=canvas.toDataURL("image/png");
   if(rasterLayer) map.removeLayer(rasterLayer);
   rasterLayer=L.imageOverlay(url,[[bbox[1],bbox[0]],[bbox[3],bbox[2]]],{opacity:Number(opacityInput.value)/100,interactive:false}).addTo(map);
-  legendTitle.firstChild.textContent=mode==="slope"?"Slope ":"Elevation ";
-  legendUnit.textContent=mode==="slope"?"(degrees)":"(m)";
+  legendTitle.firstChild.textContent=mode==="slope"?"Slope ":mode==="susceptibility"?"Terrain classes ":"Elevation ";
+  legendUnit.textContent=mode==="slope"?"(degrees)":mode==="susceptibility"?"(slope bins)":"(m)";
   legendMin.textContent=min.toFixed(0);
   legendMax.textContent=max.toFixed(0);
-  legendGradient.className=`gradient ${mode==="slope"?"slope-gradient":"elevation-gradient"}`;
+  legendGradient.className=`gradient ${mode==="slope"||mode==="susceptibility"?"slope-gradient":"elevation-gradient"}`;
 }
 layerSelect.addEventListener("change",drawRaster);
 opacityInput.addEventListener("input",()=>{opacityValue.textContent=`${opacityInput.value}%`;if(rasterLayer)rasterLayer.setOpacity(Number(opacityInput.value)/100);});
