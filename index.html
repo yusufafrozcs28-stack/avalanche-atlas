@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="snowfall" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="Avalanche Atlas home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 31 16 8l8 15 5-8 7 16H4Z"/><path d="m12 16 4-8 5 12-4-4-5 0Z" class="snow"/><path d="M7 34h26" class="base"/></svg></span><span>Avalanche <b>Atlas</b></span></a>
   <nav><a href="#overview">Overview</a><a href="#workspace">Terrain workspace</a><a href="#method">Method</a></nav>
@@ -35,6 +36,7 @@
       <p>A terrain-focused decision-support project exploring how elevation and slope information can help examine potential avalanche susceptibility across Himalayan landscapes.</p>
       <div class="hero-actions"><a class="button primary" href="#workspace">Explore terrain <span>↗</span></a><a class="button ghost" href="#overview">Discover the project</a></div>
       <div class="hero-note">ACADEMIC PROJECT · EXPLORATORY TERRAIN ANALYSIS · NOT AN OPERATIONAL WARNING SYSTEM</div>
+      <div class="snow-note"><span>❄</span> A little snowfall for the welcome screen — visual animation only</div>
     </div>
     <div class="hero-tag">HIMALAYAN REGION <span>·</span> TERRAIN STUDY</div>
   </section>
@@ -79,6 +81,20 @@
       </div>
     </div>
     <p class="disclaimer"><b>Important:</b> The elevation and calculated slope layers are terrain indicators only. They are not avalanche-risk probabilities, a validated AI model, or safety guidance.</p>
+    <div class="analysis-strip">
+      <div class="analysis-intro"><div class="eyebrow">Study-area snapshot</div><h3>Understand the terrain distribution</h3><p>Computed from the loaded DEM sample. These are descriptive terrain classes, not avalanche danger levels.</p></div>
+      <div class="distribution" id="classDistribution"><div class="distribution-empty">Load the DEM and select a terrain layer to calculate class distribution.</div></div>
+      <div class="export-card"><div class="export-icon">⇩</div><h3>Take your inspection with you</h3><p>Export the selected map point as a CSV for your report or viva notes.</p><button id="exportPoint" class="button primary" type="button" disabled>Export selected point</button><small id="exportHint">Click inside the DEM footprint first.</small></div>
+    </div>
+  </section>
+
+  <section class="section india-section" id="india-context">
+    <div class="section-heading"><div><div class="eyebrow">Indian Himalayan context</div><h2>Terrain screening is one part of the picture.</h2></div><p>For real-world decisions in Indian mountain regions, combine terrain interpretation with current snow and weather observations and official avalanche advisories.</p></div>
+    <div class="india-grid">
+      <article><span class="india-symbol">⌖</span><div><h3>Study the right area</h3><p>This project uses a GeoTIFF study area in the Kashmir Himalaya. The colored raster footprint shows where terrain data is available; outside it, the basemap is context only.</p></div></article>
+      <article><span class="india-symbol">☁</span><div><h3>Check current conditions</h3><p>Recent snowfall, wind loading, temperature and snowpack stability matter. This demo does not ingest live snowpack observations or issue operational warnings.</p></div></article>
+      <article><span class="india-symbol">✓</span><div><h3>Use official advisories</h3><p>For travel or field decisions, consult current official Indian weather and avalanche advisories. Never use this academic visualization as a go/no-go safety decision.</p></div></article>
+    </div>
   </section>
 
   <section class="section method-section" id="method">
